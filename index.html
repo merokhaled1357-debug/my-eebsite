@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marwan Khaled</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial;
+}
+
+body {
+    background: linear-gradient(135deg, #141e30, #243b55);
+    color: white;
+    text-align: center;
+}
+
+/* Header */
+header {
+    padding: 30px;
+    animation: fadeDown 1s ease;
+}
+
+header h1 {
+    font-size: 32px;
+}
+
+/* Cards */
+.services {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.card {
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(10px);
+    margin: 10px;
+    padding: 20px;
+    border-radius: 15px;
+    width: 200px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: scale(1.1);
+    background: rgba(255,255,255,0.2);
+}
+
+/* Form */
+.form {
+    margin-top: 30px;
+}
+
+input {
+    width: 80%;
+    padding: 12px;
+    margin: 10px;
+    border-radius: 10px;
+    border: none;
+}
+
+button {
+    padding: 15px 25px;
+    border: none;
+    border-radius: 10px;
+    background: #25D366;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #1ebe5d;
+    transform: scale(1.05);
+}
+
+/* Animation */
+@keyframes fadeDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.selected {
+    border: 2px solid #25D366;
+}
+</style>
+
+</head>
+<body>
+
+<header>
+    <h1>🔥 Marwan Khaled</h1>
+    <p>اطلب خدمتك بشكل احترافي 🚀</p>
+</header>
+
+<!-- الخدمات -->
+<div class="services">
+    <div class="card" onclick="selectService(this)">💻 تصميم مواقع</div>
+    
+
+<!-- الفورم -->
+<div class="form">
+    <input type="text" id="name" placeholder="اسمك">
+    <input type="text" id="address" placeholder="عنوانك">
+    <br>
+    <button onclick="sendOrder()">🚀 اطلب الآن</button>
+</div>
+
+<script>
+let selectedService = "";
+
+function selectService(el) {
+    document.querySelectorAll(".card").forEach(c => c.classList.remove("selected"));
+    el.classList.add("selected");
+    selectedService = el.innerText;
+}
+
+function sendOrder() {
+    let name = document.getElementById("name").value;
+    let address = document.getElementById("address").value;
+
+    if(name === "" || address === "" || selectedService === "") {
+        alert("املى كل البيانات واختار خدمة ⚠️");
+        return;
+    }
+
+    let message = `🔥 طلب جديد
+👤 الاسم: ${name}
+📍 العنوان: ${address}
+💼 الخدمة: ${selectedService}`;
+
+    let url = "https://wa.me/201508401112?text=" + encodeURIComponent(message);
+
+    window.open(url, "_blank");
+}
+</script>
+
+</body>
+</html>
